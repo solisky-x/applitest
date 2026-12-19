@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://i.ytimg.com; connect-src https://api.allorigins.win https://corsproxy.io https://api.codetabs.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>L'Immigré Parisien · Lives & Débriefs</title>
+<style>
+:root{--bg-a:#040b1c;--bg-b:#071936;--accent:#38bdf8;--glass:rgba(12,18,30,.72);--border:rgba(255,255,255,.14);--text:#f5f8fc;--muted:#a9b9c6;--red:#e11d48}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.4;
+  background:var(--bg-a);padding:24px 16px 56px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+  background:radial-gradient(circle at 12% 12%,rgba(0,87,168,.7),transparent 42%),radial-gradient(circle at 88% 18%,rgba(225,29,72,.45),transparent 45%),linear-gradient(155deg,var(--bg-a),var(--bg-b))}
+.wrap{max-width:920px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+.hero,.card{background:linear-gradient(135deg,rgba(255,255,255,.10),var(--glass));border:1px solid var(--border);border-top-color:rgba(255,255,255,.28);border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.hero{padding:22px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.3rem,4vw,1.7rem);letter-spacing:-.01em}
+.hero p{margin:0 0 14px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-size:.86rem;font-weight:600;color:var(--text);background:var(--glass);border:1px solid var(--border);padding:9px 15px;border-radius:999px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+@media(hover:hover){button:hover,.btn:hover{border-color:rgba(255,255,255,.4);transform:translateY(-1px)}}
+button:focus-visible,.btn:focus-visible,.card a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{border-color:var(--accent);background:rgba(56,189,248,.18)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+.count{opacity:.7;font-weight:500;margin-left:4px}
+.btn.primary{background:linear-gradient(135deg,rgba(225,29,72,.7),rgba(190,18,60,.55));border-color:rgba(255,150,170,.7)}
+.status{font-size:.8rem;color:var(--muted);margin-top:14px}
+.status.error{color:#fecaca}
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.card{display:grid;grid-template-columns:132px 1fr auto;gap:16px;align-items:center;padding:12px;margin-bottom:12px;content-visibility:auto;contain-intrinsic-size:auto 100px;transition:transform .18s,border-color .18s}
+@media(hover:hover){.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}}
+.thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#12305e,#3a1030)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.body{min-width:0}
+.body h2{margin:6px 0 4px;font-size:1rem;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:.82rem;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.08)}
+.tag.PSG{background:rgba(0,87,168,.5);border-color:rgba(120,180,255,.6)}
+.tag.REAL{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.6);color:#fde68a}
+.tag.BARCA{background:rgba(165,0,68,.45);border-color:rgba(255,120,170,.55)}
+.tag.LIVE{background:rgba(225,29,72,.4);border-color:rgba(255,140,160,.7)}
+.tag.DEBRIEF{background:rgba(56,189,248,.2);border-color:rgba(56,189,248,.6)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.acts .btn{white-space:nowrap;text-align:center}.btn.live{background:linear-gradient(135deg,rgba(225,29,72,.7),rgba(190,18,60,.55));border-color:rgba(255,150,170,.7)}.btn.debrief{background:linear-gradient(135deg,rgba(14,116,184,.7),rgba(56,189,248,.35));border-color:rgba(125,211,252,.7)}.btn.off{opacity:.4;border-style:dashed;pointer-events:none;background:transparent;font-weight:500}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.skel{height:96px;border-radius:20px;margin-bottom:12px;background:rgba(255,255,255,.08);animation:sh 1.2s ease-in-out infinite alternate}
+@keyframes sh{to{opacity:.45}}
+.small{font-size:.76rem;color:var(--muted);margin-top:18px}
+@media(max-width:640px){.card{grid-template-columns:112px 1fr;contain-intrinsic-size:auto 190px}.card .acts{grid-column:1/-1}.acts .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>L'Immigré Parisien · Lives & Débriefs</h1>
+    <p>Les dernières vidéos de la chaîne, récupérées automatiquement depuis le flux officiel YouTube. Chaque lien pointe vers un identifiant de vidéo réellement présent dans le flux.</p>
+    <div class="row">
+      <a class="btn" href="https://www.youtube.com/@LImmigreparisien" target="_blank" rel="noopener noreferrer">Ouvrir la chaîne YouTube</a>
+      <button id="refresh" type="button">Actualiser maintenant</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">Chargement des dernières vidéos…</div>
+  </section>
+
+  <div class="filters" id="filters">
+    <div class="row" role="group" aria-label="Filtrer par club">
+      <button type="button" data-group="club" data-value="ALL" aria-pressed="true">Toutes<span class="count"></span></button>
+      <button type="button" data-group="club" data-value="PSG" aria-pressed="false">PSG<span class="count"></span></button>
+      <button type="button" data-group="club" data-value="REAL" aria-pressed="false">Real Madrid<span class="count"></span></button>
+      <button type="button" data-group="club" data-value="BARCA" aria-pressed="false">Barça<span class="count"></span></button>
+    </div>
+    <div class="row" role="group" aria-label="Filtrer par type">
+      <button type="button" data-group="kind" data-value="ALL" aria-pressed="true">Tous</button>
+      <button type="button" data-group="kind" data-value="LIVE" aria-pressed="false">Avec live</button>
+      <button type="button" data-group="kind" data-value="DEBRIEF" aria-pressed="false">Avec débrief</button>
+    </div>
+  </div>
+
+  <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <p class="small">Mise à jour automatique toutes les 30 minutes (en pause quand l'onglet est masqué). Une ligne par match : les vidéos de la chaîne sont des débriefs, et le live (titre contenant « live » ou « direct ») est rattaché au même match d'après les équipes citées et la date de publication (moins de 36 h d'écart). Un seul bouton par type, sur la vidéo la plus récente ; les Shorts sont ignorés. Le flux YouTube ne fournit pas le statut « en direct ».</p>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ID de chaîne vérifié (page officielle @LImmigreparisien). Le flux officiel YouTube est la source de vérité.
+  const CHANNEL_ID = "UCzSSwnU5MohO6vQqmMjKUyw";
+  const FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID;
+  const REFRESH_MS = 30 * 60 * 1000;
+  const STALE_MS = REFRESH_MS;
+  const TIMEOUT_MS = 9000;
+  const CACHE_KEY = "lip-videos-v3";
+  const NS_YT = "http://www.youtube.com/xml/schemas/2015";
+  const NS_MEDIA = "http://search.yahoo.com/mrss/";
+  const ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+  // Le flux YouTube n'envoie pas d'en-têtes CORS : on passe par des relais publics, essayés en cascade.
+  const enc = encodeURIComponent;
+  const fresh = () => FEED_URL + "&t=" + Math.floor(Date.now() / 60000);
+  const SOURCES = [
+    { name: "flux officiel YouTube", json: false, url: () => "https://api.allorigins.win/raw?url=" + enc(fresh()) },
+    { name: "flux officiel YouTube", json: false, url: () => "https://corsproxy.io/?" + enc(fresh()) },
+    { name: "flux officiel YouTube", json: false, url: () => "https://api.codetabs.com/v1/proxy/?quest=" + enc(fresh()) },
+    { name: "rss2json", json: true, url: () => "https://api.rss2json.com/v1/api.json?rss_url=" + enc(FEED_URL) }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const state = { videos: [], club: "ALL", kind: "ALL", loading: false, lastOk: 0, lastTry: 0 };
+
+  // ---------- Classification des titres ----------
+  const clean = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const CLUBS = {
+    PSG: /\bpsg\b|paris saint.?germain|\bparis sg\b/,
+    REAL: /\breal\b|\brma\b|realmadrid/,
+    BARCA: /\bbarca\b|barcelone|barcelona|\bfcb\b/
+  };
+  function detectClubs(title) {
+    const t = clean(title);
+    const out = Object.keys(CLUBS).filter(k => CLUBS[k].test(t));
+    if (/clasico/.test(t)) ["REAL", "BARCA"].forEach(k => { if (!out.includes(k)) out.push(k); });
+    return out;
+  }
+  function detectKind(title) {
+    const t = clean(title);
+    if (/debrief|reaction|analyse|apres.?match|bilan/.test(t)) return "DEBRIEF";
+    if (/\blive\b|\bdirect\b|watch.?party|commente|🔴/.test(t)) return "LIVE";
+    return "VIDEO";
+  }
+  const KIND_LABEL = { LIVE: "Live", DEBRIEF: "Débrief", VIDEO: "Vidéo", SHORT: "Short" };
+  const CLUB_LABEL = { PSG: "PSG", REAL: "Real Madrid", BARCA: "Barça" };
+  // Titres qui ne concernent pas un match précis : jamais regroupés.
+  const NON_MATCH = /mercato|transfert|rumeur|conference|interview|podcast|tirage|quiz|q&a/;
+  const TEAMS = [
+    ["PSG", /\bpsg\b|paris saint.?germain|\bparis sg\b/], ["Real Madrid", /\breal\b|\brma\b|realmadrid/],
+    ["Barça", /\bbarca\b|barcelone|barcelona|\bfcb\b/], ["Marseille", /\bom\b|marseille/], ["Lyon", /\bol\b|\blyon\b/],
+    ["Monaco", /monaco/], ["Lille", /\blosc\b|\blille\b/], ["Lens", /\blens\b|\brcl\b/], ["Nice", /\bnice\b|\bogcn\b/],
+    ["Rennes", /rennes/], ["Brest", /\bbrest\b/], ["Strasbourg", /strasbourg/], ["Nantes", /\bnantes\b/],
+    ["Toulouse", /toulouse/], ["Auxerre", /auxerre/], ["Le Havre", /le havre/], ["Angers", /\bangers\b/],
+    ["Metz", /\bmetz\b/], ["Lorient", /lorient/], ["Paris FC", /paris fc/], ["Bayern", /bayern/],
+    ["Man City", /man(?:chester)? city|\bcity\b/], ["Man United", /man(?:chester)? united|\bman utd\b/],
+    ["Liverpool", /liverpool/], ["Arsenal", /arsenal/], ["Chelsea", /chelsea/], ["Tottenham", /tottenham|\bspurs\b/],
+    ["Newcastle", /newcastle/], ["Atlético", /atletico/], ["Juventus", /juventus|\bjuve\b/], ["Inter", /\binter\b/],
+    ["Milan", /\bmilan\b/], ["Naples", /napoli|naples/], ["Dortmund", /dortmund/], ["Leverkusen", /leverkusen/],
+    ["Benfica", /benfica/], ["Sporting", /sporting/], ["Porto", /\bporto\b/], ["Villarreal", /villarreal/],
+    ["Séville", /seville|sevilla/], ["France", /\bfrance\b|\bles bleus\b/]
+  ];
+  function detectTeams(title) {
+    const t = clean(title), found = [];
+    for (const [label, re] of TEAMS) { const m = re.exec(t); if (m) found.push([m.index, label]); }
+    if (/clasico/.test(t)) ["Real Madrid", "Barça"].forEach(l => { if (!found.some(f => f[1] === l)) found.push([-1, l]); });
+    return found.sort((a, b) => a[0] - b[0]).slice(0, 2).map(f => f[1]);
+  }
+
+  // ---------- Extraction stricte des identifiants ----------
+  function idFromText(s) {
+    s = String(s || "");
+    let m = s.match(/^yt:video:([A-Za-z0-9_-]{11})$/) ||
+            s.match(/[?&]v=([A-Za-z0-9_-]{11})(?:[&#]|$)/) ||
+            s.match(/\/shorts\/([A-Za-z0-9_-]{11})(?:[?&#/]|$)/) ||
+            s.match(/youtu\.be\/([A-Za-z0-9_-]{11})(?:[?&#/]|$)/);
+    return m ? m[1] : "";
+  }
+  function makeVideo(id, title, published, views, isShort) {
+    if (!ID_RE.test(id)) return null;
+    const t = (title || "").trim() || "Vidéo YouTube";
+    if (isShort) return null; // les Shorts ne sont ni des lives ni des débriefs
+    const ts = typeof published === "number" ? published : Date.parse(published);
+    const nonMatch = NON_MATCH.test(clean(t));
+    const teams = nonMatch ? [] : detectTeams(t);
+    let kind = detectKind(t);
+    if (kind === "VIDEO" && !nonMatch) kind = "DEBRIEF"; // sauf mention « live », une vidéo de match de la chaîne est un débrief
+    return {
+      id, title: t, ts: Number.isNaN(ts) ? 0 : ts,
+      views: Number.isFinite(views) ? views : null,
+      clubs: detectClubs(t),
+      teams, kind, match: !nonMatch
+    };
+  }
+  function finalize(list) {
+    const seen = new Set();
+    const out = list.filter(v => v && !seen.has(v.id) && seen.add(v.id));
+    if (!out.length) throw new Error("Aucune vidéo exploitable dans la réponse.");
+    return out.sort((a, b) => b.ts - a.ts);
+  }
+
+  function parseAtom(xml) {
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    if (doc.querySelector("parsererror")) throw new Error("Le flux reçu n'est pas un XML valide.");
+    const entries = [...doc.getElementsByTagName("entry")];
+    return finalize(entries.map(e => {
+      const text = (ns, name) => (e.getElementsByTagNameNS(ns, name)[0]?.textContent || "").trim();
+      const alt = [...e.getElementsByTagName("link")].find(l => (l.getAttribute("rel") || "alternate") === "alternate");
+      const href = alt?.getAttribute("href") || "";
+      const chan = text(NS_YT, "channelId"), uri = (e.getElementsByTagName("uri")[0]?.textContent || "").trim();
+      if (chan !== CHANNEL_ID.slice(2) && !uri.endsWith(CHANNEL_ID)) return null; // vidéo d'une autre chaîne : ignorée
+      const id = text(NS_YT, "videoId") || idFromText(e.getElementsByTagName("id")[0]?.textContent) || idFromText(href);
+      const title = e.getElementsByTagName("title")[0]?.textContent;
+      const published = e.getElementsByTagName("published")[0]?.textContent;
+      const views = parseInt(e.getElementsByTagNameNS(NS_MEDIA, "statistics")[0]?.getAttribute("views"), 10);
+      return makeVideo(id, title, published, views, /\/shorts\//.test(href));
+    }));
+  }
+  function parseJson(data) {
+    if (!data || data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Réponse JSON invalide.");
+    const fl = data.feed && data.feed.link;
+    if (fl && !String(fl).includes(CHANNEL_ID)) throw new Error("Flux d'une autre chaîne.");
+    return finalize(data.items.map(it => {
+      const id = idFromText(it.guid) || idFromText(it.link);
+      const published = String(it.pubDate || "").replace(" ", "T") + "Z"; // rss2json renvoie de l'UTC sans fuseau
+      return makeVideo(id, it.title, published, NaN, /\/shorts\//.test(it.link || ""));
+    }));
+  }
+
+  // ---------- Réseau ----------
+  const delay = (ms, signal) => new Promise((res, rej) => {
+    if (signal.aborted) return rej(new DOMException("Abort", "AbortError"));
+    const t = setTimeout(res, ms);
+    signal.addEventListener("abort", () => { clearTimeout(t); rej(new DOMException("Abort", "AbortError")); }, { once: true });
+  });
+  async function fetchSource(src, i, signal) {
+    await delay(i * 700, signal); // les relais de secours ne partent que si les premiers tardent
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    signal.addEventListener("abort", () => ctl.abort(), { once: true });
+    try {
+      const r = await fetch(src.url(), { signal: ctl.signal, cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const videos = src.json ? parseJson(await r.json()) : parseAtom(await r.text());
+      return { videos, source: src.name };
+    } finally { clearTimeout(timer); }
+  }
+  async function fetchVideos() {
+    const all = new AbortController();
+    try {
+      return await new Promise((resolve, reject) => {
+        let left = SOURCES.length;
+        SOURCES.forEach((s, i) => fetchSource(s, i, all.signal).then(resolve, () => { if (--left === 0) reject(new Error("Tous les relais ont échoué.")); }));
+      });
+    } finally { all.abort(); }
+  }
+
+  // ---------- Affichage ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rtf = new Intl.RelativeTimeFormat("fr", { numeric: "auto" });
+  function relTime(ts) {
+    if (!ts) return "Date non indiquée";
+    const s = Math.round((ts - Date.now()) / 1000), a = Math.abs(s);
+    if (a < 60) return "à l'instant";
+    if (a < 3600) return rtf.format(Math.round(s / 60), "minute");
+    if (a < 86400) return rtf.format(Math.round(s / 3600), "hour");
+    if (a < 2592000) return rtf.format(Math.round(s / 86400), "day");
+    return new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  }
+  const nf = new Intl.NumberFormat("fr-FR");
+
+  // Regroupe live + débrief d'un même match : mêmes équipes et publications à moins de 36 h d'écart.
+  const WINDOW = 36 * 3600 * 1000;
+  function fits(g, v) {
+    const shared = v.teams.filter(t => g.teams.has(t)).length;
+    if (!shared) return false;
+    if (v.teams.length === 2 && g.teams.size === 2) return shared === 2; // mêmes deux équipes : même match
+    return !g.items.some(i => i.kind === v.kind); // équipe seule : jamais deux débriefs (ou deux lives) dans un même match
+  }
+  function groupMatches(videos) {
+    const asc = [...videos].sort((a, b) => a.ts - b.ts), groups = [];
+    for (const v of asc) {
+      let g = v.teams.length ? groups.find(x => x.teams.size && fits(x, v) && x.items.some(i => Math.abs(i.ts - v.ts) <= WINDOW)) : null;
+      if (!g) { g = { teams: new Set(v.teams), items: [] }; groups.push(g); }
+      else v.teams.forEach(t => { if (g.teams.size < 2) g.teams.add(t); });
+      g.items.push(v);
+    }
+    return groups.map(buildRow).sort((a, b) => b.ts - a.ts);
+  }
+  function prettyTitle(t) {
+    const SEP = "[\\s|:•\\-–—]*", KW = "(?:d[ée]brief|live|en direct)";
+    let x = t.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, " ");
+    for (let i = 0; i < 2; i++) {
+      x = x.replace(new RegExp("^" + SEP + KW + "\\b" + SEP, "i"), "").replace(new RegExp(SEP + "\\b" + KW + SEP + "$", "i"), "");
+    }
+    x = x.replace(/\s+/g, " ").replace(/^[\s|:•\-–—]+|[\s|:•\-–—]+$/g, "");
+    return x || t;
+  }
+  function buildRow(g) {
+    const items = g.items.slice().sort((a, b) => a.ts - b.ts);
+    const latest = k => items.filter(i => i.kind === k).slice(-1); // un seul bouton par type : la vidéo la plus récente
+    const lives = latest("LIVE"), debriefs = latest("DEBRIEF");
+    const others = items.filter(i => i.kind !== "LIVE" && i.kind !== "DEBRIEF");
+    const last = items[items.length - 1], main = debriefs[0] || lives[0] || last;
+    const clubs = [...new Set(items.flatMap(i => i.clubs))];
+    return { label: prettyTitle(main.title), isMatch: items.some(i => i.match), clubs, lives, debriefs, others, ts: last.ts, thumb: main.id };
+  }
+
+  function updateCounts(rows) {
+    document.querySelectorAll('button[data-group="club"]').forEach(b => {
+      const k = b.dataset.value;
+      const n = k === "ALL" ? rows.length : rows.filter(r => r.clubs.includes(k)).length;
+      b.querySelector(".count").textContent = rows.length ? n : "";
+    });
+  }
+  const watchUrl = id => "https://www.youtube.com/watch?v=" + id; // toujours construit à partir d'un ID validé
+  function acts(r) {
+    const link = (v, cls, text) => `<a class="btn ${cls}" href="${watchUrl(v.id)}" target="_blank" rel="noopener noreferrer" title="${esc(v.title)}">${text}</a>`;
+    const slot = (list, cls, name) => list.length
+      ? list.map((v, i) => link(v, cls, "▶ " + name + (list.length > 1 ? " " + (i + 1) : ""))).join("")
+      : (r.isMatch ? `<span class="btn off">Pas de ${name.toLowerCase()}</span>` : "");
+    return slot(r.lives, "live", "Live") + slot(r.debriefs, "debrief", "Débrief")
+      + r.others.map(v => link(v, "", "▶ " + (r.isMatch ? "Vidéo" : "Regarder"))).join("");
+  }
+  function paint(html) { const el = $("list"); if (el.__h !== html) { el.innerHTML = html; el.__h = html; } }
+  function render() {
+    const rows = groupMatches(state.videos);
+    updateCounts(rows);
+    const shown = rows.filter(r =>
+      (state.club === "ALL" || r.clubs.includes(state.club)) &&
+      (state.kind === "ALL" || (state.kind === "LIVE" ? r.lives.length : r.debriefs.length)));
+    if (!shown.length) {
+      paint('<div class="empty">Aucun match pour ce filtre dans les dernières publications du flux.</div>');
+      return;
+    }
+    paint(shown.map(r => {
+      const tags = r.clubs.map(c => `<span class="tag ${c}">${CLUB_LABEL[c]}</span>`).join("") || '<span class="tag">Vidéo</span>';
+      const full = r.ts ? new Date(r.ts).toLocaleString("fr-FR") : "";
+      return `<article class="card">
+        <a class="thumb" href="${watchUrl(r.thumb)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/${r.thumb}/mqdefault.jpg"></a>
+        <div class="body">
+          <div class="tags">${tags}</div>
+          <h2>${esc(r.label)}</h2>
+          <div class="meta" title="${esc(full)}">${esc(relTime(r.ts))}</div>
+        </div>
+        <div class="acts">${acts(r)}</div>
+      </article>`;
+    }).join(""));
+  }
+  function setStatus(msg, isError) {
+    const el = $("status");
+    el.textContent = msg;
+    el.classList.toggle("error", !!isError);
+  }
+
+  // ---------- Cache local (affichage immédiat + secours hors ligne) ----------
+  function saveCache(videos) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), videos })); } catch (_) {}
+  }
+  function loadCache() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      if (c && Array.isArray(c.videos) && c.videos.every(v => ID_RE.test(v.id))) return c;
+    } catch (_) {}
+    return null;
+  }
+
+  // ---------- Cycle de chargement ----------
+  let timer = null, fails = 0;
+  const schedule = ms => { clearTimeout(timer); timer = setTimeout(tick, ms); };
+  const tick = () => { if (document.hidden) schedule(REFRESH_MS); else load(); };
+  async function load() {
+    if (state.loading) return;
+    state.loading = true;
+    state.lastTry = Date.now();
+    $("refresh").disabled = true;
+    setStatus("Mise à jour des vidéos…");
+    try {
+      const { videos, source } = await fetchVideos();
+      state.videos = videos;
+      state.lastOk = Date.now();
+      fails = 0;
+      schedule(REFRESH_MS);
+      saveCache(videos);
+      render();
+      setStatus(`Mis à jour à ${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · ${videos.length} vidéo(s) · source : ${source}.`);
+    } catch (err) {
+      const hasData = state.videos.length > 0;
+      fails++;
+      const wait = Math.min(2 * 60e3 * 2 ** (fails - 1), REFRESH_MS); // 2, 4, 8, 16 min puis 30 min
+      schedule(wait);
+      setStatus("Impossible de récupérer les vidéos pour le moment (les relais publics sont peut-être saturés)." +
+        (hasData ? " Affichage des dernières données connues. " : " ") + `Nouvel essai automatique dans ${Math.round(wait / 60000)} min.`, true);
+      if (!hasData) {
+        paint('<div class="empty">Le flux est momentanément indisponible.<br><br><a class="btn" href="https://www.youtube.com/@LImmigreparisien/videos" target="_blank" rel="noopener noreferrer">Voir toutes les vidéos sur YouTube</a></div>');
+      }
+    } finally {
+      state.loading = false;
+      $("refresh").disabled = false;
+    }
+  }
+
+  // ---------- Événements ----------
+  $("filters").addEventListener("click", e => {
+    const b = e.target.closest("button[data-group]");
+    if (!b) return;
+    const group = b.dataset.group;
+    state[group] = b.dataset.value;
+    document.querySelectorAll(`button[data-group="${group}"]`).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  });
+  $("list").addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.style.visibility = "hidden"; }, true);
+  $("refresh").addEventListener("click", load);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - state.lastOk > STALE_MS && Date.now() - state.lastTry > 60e3) load();
+  });
+
+  // Affichage instantané du cache, puis actualisation réelle.
+  const cached = loadCache();
+  if (cached) {
+    state.videos = cached.videos.map(v => makeVideo(v.id, v.title, v.ts, v.views, v.kind === "SHORT")).filter(Boolean);
+    render();
+  }
+  load();
+})();
+</script>
+</body>
+</html>
